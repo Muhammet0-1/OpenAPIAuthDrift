@@ -1,0 +1,9 @@
+{
+  "allow_public": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "reason": "Kasıtlı public liveness endpoint"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+OpenAPI Auth Drift
+Operations: 4 before -> 5 after
+Findings: 4 | actionable: 3 | acknowledged: 1
+REVIEW GET /dual: authentication_weakened [requirements_relaxed]
+  security: [{"A":[],"B":[]}] -> [{"A":[]},{"B":[]}]
+REVIEW GET /export: authentication_weakened [scope_reduced]
+  security: [{"oauth":["read"]}] -> [{"oauth":[]}]
+ACKNOWLEDGED GET /health: new_anonymous_operation
+  reason: "Kasıtlı public liveness endpoint"
+  security: null -> [{}]
+REVIEW GET /invoices: anonymous_opened [requirements_relaxed]
+  security: [{"bearerAuth":[]}] -> [{}]
+Schema changes are review signals, not proof of a live vulnerability.

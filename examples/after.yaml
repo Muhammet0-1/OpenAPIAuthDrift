@@ -1,0 +1,61 @@
+openapi: 3.0.3
+info:
+  title: Synthetic Invoice API
+  version: '1.1'
+security:
+- bearerAuth: []
+paths:
+  /invoices:
+    get:
+      responses:
+        '200':
+          description: Synthetic response
+      security: []
+  /export:
+    get:
+      responses:
+        '200':
+          description: Synthetic response
+      security:
+      - oauth: []
+  /dual:
+    get:
+      responses:
+        '200':
+          description: Synthetic response
+      security:
+      - A: []
+      - B: []
+  /private:
+    get:
+      responses:
+        '200':
+          description: Synthetic response
+      security:
+      - bearerAuth: []
+  /health:
+    get:
+      responses:
+        '200':
+          description: Synthetic response
+      security: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+    oauth:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: https://example.invalid/token
+          scopes:
+            read: Read invoices
+    A:
+      type: apiKey
+      in: header
+      name: X-A
+    B:
+      type: apiKey
+      in: header
+      name: X-B

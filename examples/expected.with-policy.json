@@ -1,0 +1,138 @@
+{
+  "caveat": "Schema changes are review signals, not proof of a live vulnerability.",
+  "findings": [
+    {
+      "acknowledged": false,
+      "code": "authentication_weakened",
+      "details": [
+        "requirements_relaxed"
+      ],
+      "method": "GET",
+      "path": "/dual",
+      "severity": "review"
+    },
+    {
+      "acknowledged": false,
+      "code": "authentication_weakened",
+      "details": [
+        "scope_reduced"
+      ],
+      "method": "GET",
+      "path": "/export",
+      "severity": "review"
+    },
+    {
+      "acknowledged": true,
+      "code": "new_anonymous_operation",
+      "details": [],
+      "method": "GET",
+      "path": "/health",
+      "reason": "Kas\u0131tl\u0131 public liveness endpoint",
+      "severity": "review"
+    },
+    {
+      "acknowledged": false,
+      "code": "anonymous_opened",
+      "details": [
+        "requirements_relaxed"
+      ],
+      "method": "GET",
+      "path": "/invoices",
+      "severity": "review"
+    }
+  ],
+  "format_version": 1,
+  "operations": [
+    {
+      "after_anonymous": false,
+      "after_security": [
+        {
+          "A": []
+        },
+        {
+          "B": []
+        }
+      ],
+      "before_anonymous": false,
+      "before_security": [
+        {
+          "A": [],
+          "B": []
+        }
+      ],
+      "method": "GET",
+      "path": "/dual",
+      "relation": "weakened"
+    },
+    {
+      "after_anonymous": false,
+      "after_security": [
+        {
+          "oauth": []
+        }
+      ],
+      "before_anonymous": false,
+      "before_security": [
+        {
+          "oauth": [
+            "read"
+          ]
+        }
+      ],
+      "method": "GET",
+      "path": "/export",
+      "relation": "weakened"
+    },
+    {
+      "after_anonymous": true,
+      "after_security": [
+        {}
+      ],
+      "before_anonymous": null,
+      "before_security": null,
+      "method": "GET",
+      "path": "/health",
+      "relation": "added"
+    },
+    {
+      "after_anonymous": true,
+      "after_security": [
+        {}
+      ],
+      "before_anonymous": false,
+      "before_security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "method": "GET",
+      "path": "/invoices",
+      "relation": "weakened"
+    },
+    {
+      "after_anonymous": false,
+      "after_security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "before_anonymous": false,
+      "before_security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "method": "GET",
+      "path": "/private",
+      "relation": "equivalent"
+    }
+  ],
+  "status": "ok",
+  "summary": {
+    "acknowledged": 1,
+    "actionable": 3,
+    "findings": 4,
+    "operations_after": 5,
+    "operations_before": 4
+  }
+}
