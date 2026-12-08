@@ -82,6 +82,6 @@ Normatif okumalar: [OAS 3.0.4](https://spec.openapis.org/oas/v3.0.4.html#securit
 
 [oasdiff](https://github.com/oasdiff/oasdiff) ve [OpenAPITools/openapi-diff](https://github.com/OpenAPITools/openapi-diff) genel OpenAPI değişikliği incelemesi için mevcut alternatiflerdir. Bu çalışma onların bütün davranışlarını test etmedi; onlardan kod kopyalanmadı veya daha zayıf oldukları iddia edilmedi.
 
-## Lisans durumu
+## Lisans
 
-Bu sürüm için bir açık kaynak lisansı belirtilmemiştir; depoda `LICENSE` dosyası yoktur.
+MIT. Ayrıntı için [LICENSE](LICENSE) dosyasına bakın.
