@@ -1,5 +1,7 @@
 # OpenAPI Auth Drift
 
+[![CI](https://github.com/Muhammet0-1/OpenAPIAuthDrift/actions/workflows/ci.yml/badge.svg)](https://github.com/Muhammet0-1/OpenAPIAuthDrift/actions/workflows/ci.yml)
+
 İki yerel OpenAPI 3.0.x/3.1.x JSON veya YAML belgesindeki **etkin kimlik doğrulama koşullarını** karşılaştıran küçük Python CLI. Root mirasını, operation override'ını, alternatiflerin AND/OR anlamını ve scope/rol şartlarını birlikte değerlendirir. Genel OpenAPI diff, tarayıcı veya canlı API test aracı değildir.
 
 **Şemadaki değişiklik, canlı zafiyet kanıtı değildir.** Sonuç, belgeye dayanan bir inceleme sinyalidir. Örnekler sentetiktir; hiçbir hedefe istek gönderilmez.
@@ -81,6 +83,25 @@ Testler yalnız public CLI üzerinden sentetik yerel dosyalar çalıştırır. E
 Normatif okumalar: [OAS 3.0.4](https://spec.openapis.org/oas/v3.0.4.html#security-requirement-object), [OAS 3.1.2](https://spec.openapis.org/oas/v3.1.2.html#security-requirement-object), [JSON Pointer RFC 6901](https://www.rfc-editor.org/rfc/rfc6901.html). DNF algoritması ve CI/policy sözleşmesi bu paketin tasarım kararıdır.
 
 [oasdiff](https://github.com/oasdiff/oasdiff) ve [OpenAPITools/openapi-diff](https://github.com/OpenAPITools/openapi-diff) genel OpenAPI değişikliği incelemesi için mevcut alternatiflerdir. Bu çalışma onların bütün davranışlarını test etmedi; onlardan kod kopyalanmadı veya daha zayıf oldukları iddia edilmedi.
+
+## GitHub Action olarak kullanma
+
+Pull request'te API şemasının kimlik doğrulama şartları zayıfladıysa iş akışını durdurur. Base dalındaki şemayı ayrı bir klasöre alıp karşılaştırın:
+
+```yaml
+- uses: actions/checkout@v4
+- uses: actions/checkout@v4
+  with:
+    ref: ${{ github.base_ref }}
+    path: base
+- uses: Muhammet0-1/OpenAPIAuthDrift@main
+  with:
+    before: base/openapi.yaml
+    after: openapi.yaml
+    # policy: .github/auth-policy.json
+```
+
+Rapor iş özetine (job summary) de yazılır. Çıkış kodları yukarıdaki tabloyla aynıdır; `exit-code` çıktısı ile okunabilir.
 
 ## Lisans
 

@@ -1,0 +1,54 @@
+name: OpenAPI Auth Drift
+description: Fail a pull request when effective authentication requirements weaken between two OpenAPI 3.0/3.1 files.
+author: Muhammet0-1
+branding:
+  icon: shield
+  color: orange
+
+inputs:
+  before:
+    description: Path to the baseline OpenAPI file (JSON or YAML), e.g. a copy taken from the base branch.
+    required: true
+  after:
+    description: Path to the changed OpenAPI file (JSON or YAML).
+    required: true
+  policy:
+    description: Optional path to a policy JSON that acknowledges intended public endpoints.
+    required: false
+    default: ""
+  format:
+    description: Report format, text or json.
+    required: false
+    default: text
+
+outputs:
+  exit-code:
+    description: "0 = no actionable drift, 1 = review needed, 2 = input or policy error."
+    value: ${{ steps.run.outputs.exit-code }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install PyYAML
+      shell: bash
+      run: python -m pip install --quiet --disable-pip-version-check -r "$GITHUB_ACTION_PATH/requirements.txt"
+    - name: Compare authentication requirements
+      id: run
+      shell: bash
+      env:
+        AD_BEFORE: ${{ inputs.before }}
+        AD_AFTER: ${{ inputs.after }}
+        AD_POLICY: ${{ inputs.policy }}
+        AD_FORMAT: ${{ inputs.format }}
+      run: |
+        args=("$AD_BEFORE" "$AD_AFTER" --format "$AD_FORMAT")
+        if [ -n "$AD_POLICY" ]; then args+=(--policy "$AD_POLICY"); fi
+        set +e
+        python "$GITHUB_ACTION_PATH/openapi_auth_drift.py" "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+        code=${PIPESTATUS[0]}
+        set -e
+        echo "exit-code=$code" >> "$GITHUB_OUTPUT"
+        exit "$code"
